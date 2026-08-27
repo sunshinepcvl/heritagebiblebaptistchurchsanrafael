@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heritage Bible Baptist Church — San Rafael, Bulacan</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap');
+
+:root{
+  --ink: #241c15;
+  --parchment: #f1ead9;
+  --parchment-dark: #e3d6b8;
+  --green: #1f3a2e;
+  --green-deep: #12241c;
+  --green-mid: #2c5240;
+  --brass: #a9812f;
+  --brass-light: #cba653;
+  --maroon: #6b1e23;
+  --line: rgba(36,28,21,0.14);
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: 'Source Serif 4', serif;
+  line-height: 1.6;
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+}
+
+h1,h2,h3{ font-family:'Fraunces', serif; font-weight:700; letter-spacing:-0.01em; }
+
+.eyebrow{
+  font-family:'Space Mono', monospace;
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color: var(--brass);
+  display:flex; align-items:center; gap:0.6em;
+}
+.eyebrow::before{ content:""; width:22px; height:1px; background: var(--brass); display:inline-block; }
+
+a{ color:inherit; }
+img{max-width:100%; display:block;}
+
+/* ---------- Header ---------- */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 22px clamp(20px,5vw,64px);
+  background: rgba(241,234,217,0.0);
+  transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+}
+header.scrolled{
+  background: rgba(241,234,217,0.92);
+  backdrop-filter: blur(6px);
+  padding: 14px clamp(20px,5vw,64px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.brand{
+  font-family:'Space Mono', monospace;
+  font-size:0.78rem;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  font-weight:700;
+}
+.brand span{color:var(--maroon);}
+nav{display:flex; gap:clamp(16px,3vw,34px); font-family:'Space Mono', monospace; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;}
+nav a{ text-decoration:none; position:relative; padding-bottom:4px; }
+nav a::after{
+  content:""; position:absolute; left:0; bottom:0; width:0%; height:1px; background:var(--maroon);
+  transition: width 0.3s ease;
+}
+nav a:hover::after{ width:100%; }
+.nav-toggle{ display:none; }
+
+/* ---------- Hero ---------- */
+.hero{
+  min-height:100svh;
+  background:
+    radial-gradient(ellipse at 20% -10%, rgba(203,166,83,0.18), transparent 55%),
+    linear-gradient(180deg, var(--green-deep) 0%, var(--green) 55%, var(--green-mid) 100%);
+  color: var(--parchment);
+  display:flex; flex-direction:column; justify-content:center;
+  padding: 140px clamp(20px,6vw,80px) 80px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image: repeating-linear-gradient(90deg, rgba(241,234,217,0.035) 0px, rgba(241,234,217,0.035) 1px, transparent 1px, transparent 64px);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(30px,5vw,70px);
+  align-items:center;
+  position:relative; z-index:2;
+  max-width:1240px; margin:0 auto; width:100%;
+}
+.hero .eyebrow{ color: var(--brass-light); margin-bottom:22px; opacity:0; animation: rise 0.8s ease forwards 0.15s;}
+.hero .eyebrow::before{ background: var(--brass-light); }
+.hero h1{
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height:1.03;
+  font-weight:900;
+  opacity:0; animation: rise 0.9s ease forwards 0.3s;
+}
+.hero h1 em{ font-style:italic; color: var(--brass-light); font-weight:600; }
+.hero p.lede{
+  margin-top:22px; max-width:46ch;
+  font-size:1.08rem;
+  color: rgba(241,234,217,0.82);
+  opacity:0; animation: rise 0.9s ease forwards 0.45s;
+}
+.hero-cta{
+  margin-top:34px; display:flex; gap:16px; flex-wrap:wrap;
+  opacity:0; animation: rise 0.9s ease forwards 0.6s;
+}
+.btn{
+  font-family:'Space Mono', monospace; font-size:0.74rem; letter-spacing:0.08em; text-transform:uppercase;
+  padding:15px 26px; text-decoration:none; display:inline-flex; align-items:center; gap:10px;
+  border-radius:2px; transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.btn-solid{ background: var(--brass-light); color: var(--green-deep); font-weight:700; }
+.btn-solid:hover{ transform: translateY(-2px); background:#e0bc71; }
+.btn-outline{ border:1px solid rgba(241,234,217,0.4); color: var(--parchment); }
+.btn-outline:hover{ transform: translateY(-2px); border-color: var(--parchment); background:rgba(241,234,217,0.08); }
+
+@keyframes rise{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+
+/* ---- Hymn board (signature element) ---- */
+.board-wrap{
+  opacity:0; animation: rise 1s ease forwards 0.5s;
+}
+.board{
+  background: linear-gradient(160deg, #16281f, #0e1c15);
+  border: 10px solid #0a1611;
+  border-radius:4px;
+  padding: 26px 24px;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(169,129,47,0.25);
+  position:relative;
+}
+.board::before{
+  content:""; position:absolute; top:-4px; left:50%; transform:translateX(-50%);
+  width:60%; height:10px; background:#0a1611; border-radius:0 0 6px 6px;
+}
+.board-title{
+  font-family:'Space Mono', monospace; font-size:0.68rem; letter-spacing:0.22em;
+  color: var(--brass-light); text-align:center; text-transform:uppercase; margin-bottom:18px;
+  opacity:0.85;
+}
+.board-row{
+  display:grid; grid-template-columns: 84px 1fr;
+  gap:14px; align-items:center;
+  padding: 10px 0;
+  border-top: 1px solid rgba(241,234,217,0.09);
+}
+.board-row:first-of-type{ border-top:none; }
+.board-label{
+  font-family:'Space Mono', monospace; font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase;
+  color: rgba(241,234,217,0.55);
+}
+.tiles{ display:flex; gap:6px; flex-wrap:wrap; }
+.tile{
+  background: linear-gradient(180deg,#fdf8ea,#f1ead9);
+  color: var(--ink);
+  font-family:'Fraunces', serif; font-weight:700;
+  font-size:0.92rem;
+  padding:7px 10px;
+  border-radius:2px;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.28), 0 1px 2px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+.board:hover .tile{ transform: translateY(-1px); }
+
+/* ---------- Sections shared ---------- */
+section{ padding: 110px clamp(20px,6vw,80px); position:relative; }
+.section-inner{ max-width:1180px; margin:0 auto; }
+.reveal{ opacity:0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+/* ---------- About ---------- */
+.about{ background: var(--parchment); }
+.about-grid{
+  display:grid; grid-template-columns: 1fr 0.9fr; gap: clamp(40px,6vw,90px); align-items:center;
+}
+.about h2{ font-size: clamp(2rem, 3.6vw, 2.8rem); margin: 14px 0 22px; }
+.about p{ color: rgba(36,28,21,0.78); max-width:56ch; font-size:1.04rem; }
+.about p + p{ margin-top:16px; }
+.window{
+  width:100%; aspect-ratio: 3/4;
+  background: linear-gradient(160deg, var(--green-mid), var(--green));
+  border-radius: 50% 50% 6px 6px / 32% 32% 6px 6px;
+  position:relative; overflow:hidden;
+  box-shadow: 0 40px 70px -30px rgba(31,58,46,0.5);
+}
+.window svg{ position:absolute; inset:0; width:100%; height:100%; }
+
+/* ---------- Verse band ---------- */
+.verse{
+  background: var(--maroon); color: var(--parchment);
+  text-align:center; padding: 90px clamp(20px,6vw,80px);
+}
+.verse blockquote{
+  font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+  font-size: clamp(1.4rem, 3vw, 2.1rem); max-width: 20ch; margin:0 auto; line-height:1.35;
+}
+.verse cite{
+  display:block; margin-top:22px; font-family:'Space Mono', monospace; font-style:normal;
+  font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color: rgba(241,234,217,0.7);
+}
+
+/* ---------- Service times ---------- */
+.times{ background: var(--parchment-dark); }
+.times-head{ text-align:center; max-width:640px; margin:0 auto 60px; }
+.times-head h2{ font-size: clamp(2rem,3.6vw,2.8rem); margin-top:14px; }
+.times-head p{ color: rgba(36,28,21,0.72); margin-top:14px; }
+.ledger{
+  max-width: 720px; margin:0 auto;
+  border-top: 1px solid var(--line);
+}
+.ledger-row{
+  display:grid; grid-template-columns: 1fr auto; align-items:baseline;
+  gap: 20px; padding: 26px 4px; border-bottom: 1px solid var(--line);
+}
+.ledger-row .name{ font-family:'Fraunces', serif; font-weight:600; font-size:1.3rem; }
+.ledger-row .name small{ display:block; font-family:'Space Mono', monospace; font-weight:400; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color: var(--brass); margin-top:6px; }
+.ledger-row .time{ font-family:'Space Mono', monospace; font-size:1.1rem; font-weight:700; color: var(--maroon); white-space:nowrap; }
+.times-note{ text-align:center; margin-top:34px; font-size:0.92rem; color: rgba(36,28,21,0.6); }
+.times-note a{ color: var(--maroon); text-decoration:underline; text-underline-offset:3px; }
+
+/* ---------- Visit / location ---------- */
+.visit{ background: var(--green-deep); color: var(--parchment); }
+.visit-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: clamp(30px,5vw,70px); }
+.visit h2{ font-size: clamp(2rem,3.6vw,2.6rem); color: var(--parchment); margin: 14px 0 20px; }
+.visit p{ color: rgba(241,234,217,0.78); max-width: 48ch; }
+.info-list{ margin-top:28px; display:flex; flex-direction:column; gap:20px; }
+.info-item{ display:grid; grid-template-columns: 90px 1fr; gap:16px; }
+.info-item .label{ font-family:'Space Mono', monospace; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color: var(--brass-light); padding-top:3px; }
+.info-item .value{ font-size:1.02rem; }
+.info-item .value a{ color: var(--parchment); text-decoration:underline; text-decoration-color: rgba(241,234,217,0.4); text-underline-offset:3px; }
+.map-card{
+  border:1px solid rgba(241,234,217,0.18); border-radius:4px; padding: 30px;
+  background: rgba(241,234,217,0.04);
+  display:flex; flex-direction:column; justify-content:space-between; gap:24px;
+}
+.rating-row{ display:flex; align-items:center; gap:14px; }
+.rating-num{ font-family:'Fraunces', serif; font-weight:900; font-size:2.6rem; color: var(--brass-light); }
+.stars{ color: var(--brass-light); letter-spacing:2px; font-size:1rem; }
+.rating-sub{ font-family:'Space Mono', monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color: rgba(241,234,217,0.55); margin-top:4px; }
+
+/* ---------- Footer ---------- */
+footer{
+  background: var(--green-deep); color: rgba(241,234,217,0.55);
+  padding: 40px clamp(20px,6vw,80px);
+  display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;
+  font-family:'Space Mono', monospace; font-size:0.7rem; letter-spacing:0.05em;
+  border-top:1px solid rgba(241,234,217,0.1);
+}
+footer a{ color: rgba(241,234,217,0.75); text-decoration:none; }
+footer a:hover{ color: var(--brass-light); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px){
+  nav{ display:none; }
+  .hero-grid{ grid-template-columns: 1fr; }
+  .board-wrap{ order:-1; max-width:360px; margin:0 auto; }
+  .about-grid{ grid-template-columns:1fr; }
+  .window{ max-width:340px; margin:0 auto; aspect-ratio:1/1; }
+  .visit-grid{ grid-template-columns:1fr; }
+  .ledger-row{ grid-template-columns:1fr; gap:6px; }
+  .ledger-row .time{ font-size:1rem; }
+  footer{ flex-direction:column; align-items:flex-start; }
+}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="brand">Heritage <span>&#183;</span> Bible Baptist Church</div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#times">Worship</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">San Rafael &middot; Bulacan</div>
+      <h1>A church family<br>built on <em>the Word,</em><br>rooted in this town.</h1>
+      <p class="lede">Heritage Bible Baptist Church is a small congregation in San Rafael, Bulacan, gathering each Lord's Day to worship, study the Scriptures, and grow together in Christ.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&query=Heritage+Bible+Baptist+Church+San+Rafael+Bulacan" target="_blank" rel="noopener">Get Directions</a>
+        <a class="btn btn-outline" href="https://www.facebook.com/hbbcsanrafael" target="_blank" rel="noopener">Visit our Facebook</a>
+      </div>
+    </div>
+    <div class="board-wrap">
+      <div class="board">
+        <div class="board-title">This Lord's Day</div>
+        <div class="board-row">
+          <div class="board-label">Service</div>
+          <div class="tiles"><span class="tile">SUNDAY</span><span class="tile">WORSHIP</span></div>
+        </div>
+        <div class="board-row">
+          <div class="board-label">Time</div>
+          <div class="tiles"><span class="tile">8</span><span class="tile">:</span><span class="tile">0</span><span class="tile">0</span><span class="tile">AM</span></div>
+        </div>
+        <div class="board-row">
+          <div class="board-label">Place</div>
+          <div class="tiles"><span class="tile">SAN RAFAEL</span><span class="tile">BULACAN</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-inner about-grid reveal">
+    <div>
+      <div class="eyebrow" style="color:var(--brass)">Our Church</div>
+      <h2>A quiet congregation with a steady purpose.</h2>
+      <p>Tucked into the community of San Rafael, Heritage Bible Baptist Church exists to teach the Bible plainly, worship God sincerely, and walk alongside our neighbors in this town we call home.</p>
+      <p>We're a modest fellowship — the kind of church where visitors are noticed, remembered, and welcomed back. Whether you grew up in church or have never set foot in one, there's a seat for you here.</p>
+    </div>
+    <div class="window">
+      <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#cba653" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#a9812f" stop-opacity="0.5"/>
+          </linearGradient>
+        </defs>
+        <rect width="300" height="400" fill="#1f3a2e"/>
+        <g stroke="#f1ead9" stroke-opacity="0.5" stroke-width="2" fill="none">
+          <line x1="150" y1="0" x2="150" y2="400"/>
+          <line x1="0" y1="150" x2="300" y2="150"/>
+          <path d="M0,150 Q150,60 300,150"/>
+        </g>
+        <circle cx="150" cy="120" r="46" fill="url(#g1)" opacity="0.7"/>
+        <g stroke="#f1ead9" stroke-opacity="0.35" stroke-width="1.5">
+          <line x1="30" y1="260" x2="30" y2="400"/>
+          <line x1="90" y1="230" x2="90" y2="400"/>
+          <line x1="150" y1="210" x2="150" y2="400"/>
+          <line x1="210" y1="230" x2="210" y2="400"/>
+          <line x1="270" y1="260" x2="270" y2="400"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="verse">
+  <div class="reveal">
+    <blockquote>"Thy word is a lamp unto my feet, and a light unto my path."</blockquote>
+    <cite>Psalm 119:105</cite>
+  </div>
+</section>
+
+<section class="times" id="times">
+  <div class="section-inner">
+    <div class="times-head reveal">
+      <div class="eyebrow" style="justify-content:center; color:var(--brass)">Join Us</div>
+      <h2>Worship with us this Sunday</h2>
+      <p>We gather weekly for a service of singing, Scripture, and preaching. Come as you are.</p>
+    </div>
+    <div class="ledger reveal">
+      <div class="ledger-row">
+        <div class="name">Sunday Worship Service<small>Congregational singing &amp; preaching of the Word</small></div>
+        <div class="time">8:00 AM</div>
+      </div>
+    </div>
+    <p class="times-note">For updates on special services and events, follow us on <a href="https://www.facebook.com/hbbcsanrafael" target="_blank" rel="noopener">Facebook</a>.</p>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="section-inner visit-grid">
+    <div class="reveal">
+      <div class="eyebrow">Find Us</div>
+      <h2>Plan your visit</h2>
+      <p>We're located right in San Rafael, Bulacan — easy to find, and easier to feel at home in.</p>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="label">Address</div>
+          <div class="value">317, San Rafael, 3008 Bulacan, Philippines</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Hours</div>
+          <div class="value">Sunday, 8:00 AM &mdash; Worship Service</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Online</div>
+          <div class="value"><a href="https://www.facebook.com/hbbcsanrafael" target="_blank" rel="noopener">facebook.com/hbbcsanrafael</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="map-card">
+        <div>
+          <div class="eyebrow" style="color:var(--brass-light)">Community Says</div>
+          <div class="rating-row" style="margin-top:16px;">
+            <span class="rating-num">4.8</span>
+            <div>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="rating-sub">Google Reviews</div>
+            </div>
+          </div>
+          <p style="margin-top:18px; color:rgba(241,234,217,0.75); font-size:0.96rem;">Members and visitors describe a warm, welcoming congregation grounded in Scripture.</p>
+        </div>
+        <a class="btn btn-solid" style="align-self:flex-start;" href="https://www.google.com/maps/search/?api=1&query=Heritage+Bible+Baptist+Church+San+Rafael+Bulacan" target="_blank" rel="noopener">Open in Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>&copy; <span id="year"></span> Heritage Bible Baptist Church &middot; San Rafael, Bulacan</div>
+  <div><a href="https://www.facebook.com/hbbcsanrafael" target="_blank" rel="noopener">Facebook</a></div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.15 });
+reveals.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
